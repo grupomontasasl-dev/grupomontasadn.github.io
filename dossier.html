@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier Corporativo 2026 — Grupo Montasa DN S.L.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --verde: #2d6a1f;
+            --verde-claro: #4a9e32;
+            --azul: #1a3a5c;
+            --azul-claro: #2563a8;
+            --dorado: #c8a82a;
+            --gris-oscuro: #1a1a1a;
+            --gris-medio: #3a3a3a;
+            --gris-claro: #f4f4f2;
+            --blanco: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--blanco);
+            color: var(--gris-oscuro);
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 3rem;
+            height: 64px;
+            background: rgba(10,20,10,0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        .nav-logo {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: 0.06em;
+            color: var(--blanco);
+            text-transform: uppercase;
+        }
+        .nav-logo span { color: var(--verde-claro); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--verde-claro); }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(160deg, rgba(10,25,10,0.85) 0%, rgba(10,30,55,0.75) 100%),
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&q=80') center/cover no-repeat;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 180px;
+            background: linear-gradient(to top, #ffffff, transparent);
+        }
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid rgba(74,158,50,0.6);
+            color: var(--verde-claro);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            animation: fadeUp 0.8s ease forwards;
+            opacity: 0;
+        }
+        .hero h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3.5rem, 9vw, 7.5rem);
+            line-height: 0.92;
+            color: var(--blanco);
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s 0.15s ease forwards;
+            opacity: 0;
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--verde-claro);
+        }
+        .hero-sub {
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            animation: fadeUp 0.8s 0.3s ease forwards;
+            opacity: 0;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--verde);
+            color: var(--blanco);
+            text-decoration: none;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.9rem 2.2rem;
+            border-radius: 2px;
+            transition: background 0.2s, transform 0.2s;
+            animation: fadeUp 0.8s 0.45s ease forwards;
+            opacity: 0;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-cta:hover { background: var(--verde-claro); transform: translateY(-2px); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── SECCIONES GENERALES ─── */
+        section { position: relative; }
+
+        .section-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--verde-claro);
+            margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+        }
+        .section-title.light { color: var(--blanco); }
+        .section-title.dark { color: var(--gris-oscuro); }
+        .title-line {
+            display: block;
+            width: 48px;
+            height: 3px;
+            background: var(--verde-claro);
+            margin-top: 1rem;
+            border-radius: 2px;
+        }
+
+        /* ─── QUIÉNES SOMOS ─── */
+        .quienes {
+            padding: 7rem 3rem;
+            background: var(--blanco);
+        }
+        .quienes-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .quienes-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-top: 1.5rem;
+        }
+        .quienes-img {
+            position: relative;
+        }
+        .quienes-img img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+        .quienes-badge {
+            position: absolute;
+            bottom: -1.5rem;
+            right: -1.5rem;
+            background: var(--verde);
+            color: var(--blanco);
+            padding: 1.5rem 2rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .quienes-badge strong {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .quienes-badge span { font-size: 0.8rem; opacity: 0.85; }
+
+        /* ─── CAPACIDAD OPERATIVA (VÍDEOS) ─── */
+        .capacidad {
+            padding: 6rem 3rem;
+            background: var(--gris-oscuro);
+        }
+        .capacidad-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .capacidad-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .capacidad-header p {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+            line-height: 1.7;
+        }
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .video-card {
+            background: #252525;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .video-card:hover { border-color: var(--verde-claro); transform: translateY(-4px); }
+        .video-card-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+        }
+        .video-icon {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .video-icon.verde { background: var(--verde); color: #fff; }
+        .video-icon.azul { background: var(--azul-claro); color: #fff; }
+        .video-card-head h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--blanco);
+            letter-spacing: 0.02em;
+        }
+        .video-wrap {
+            aspect-ratio: 9/16;
+            max-height: 420px;
+            background: #000;
+            overflow: hidden;
+        }
+        .video-wrap video {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .video-card-body {
+            padding: 1rem 1.5rem 1.5rem;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* ─── MISIÓN VISIÓN VALORES ─── */
+        .mvv {
+            padding: 6rem 3rem;
+            background: var(--gris-claro);
+        }
+        .mvv-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .mvv-header { text-align: center; margin-bottom: 4rem; }
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .mvv-card {
+            background: var(--blanco);
+            border-radius: 4px;
+            padding: 2.5rem 2rem;
+            border-bottom: 4px solid var(--verde-claro);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .mvv-card:nth-child(2) { border-bottom-color: var(--azul-claro); }
+        .mvv-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); transform: translateY(-4px); }
+        .mvv-icon {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+        .mvv-icon.verde { background: #e8f5e2; color: var(--verde); }
+        .mvv-icon.azul { background: #e2eef8; color: var(--azul-claro); }
+        .mvv-card h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--gris-oscuro);
+            margin-bottom: 1rem;
+        }
+        .mvv-card p, .mvv-card ul {
+            font-size: 0.92rem;
+            color: #666;
+            line-height: 1.7;
+        }
+        .mvv-card ul { list-style: none; }
+        .mvv-card li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+        .mvv-card li i { color: var(--verde-claro); font-size: 0.75rem; }
+
+        /* ─── SERVICIOS ─── */
+        .servicios {
+            padding: 6rem 3rem;
+            background: var(--blanco);
+        }
+        .servicios-inner { max-width: 1200px; margin: 0 auto; }
+        .servicios-header { text-align: center; margin-bottom: 4rem; }
+        .servicios-header p { color: #888; margin-top: 1rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .servicio-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            height: 340px;
+            cursor: pointer;
+        }
+        .servicio-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+        .servicio-card:hover img { transform: scale(1.08); }
+        .servicio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+        }
+        .servicio-content {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.5rem;
+        }
+        .servicio-content i { font-size: 1.6rem; margin-bottom: 0.6rem; display: block; }
+        .servicio-content h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--blanco);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .servicio-content p { font-size: 0.8rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+        .verde-text { color: #6ee05a; }
+        .azul-text { color: #7ab8f5; }
+
+        /* ─── GALERÍA ─── */
+        .galeria {
+            padding: 6rem 3rem;
+            background: var(--gris-claro);
+        }
+        .galeria-inner { max-width: 1200px; margin: 0 auto; }
+        .galeria-header { text-align: center; margin-bottom: 4rem; }
+        .galeria-header p { color: #888; margin-top: 1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        .galeria-fila { margin-bottom: 1rem; }
+        .galeria-grid-2 {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 1rem;
+        }
+        .galeria-grid-2-inv {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 1rem;
+        }
+        .galeria-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        .galeria-grid-sub {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 1rem;
+        }
+        .foto-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #ccc;
+        }
+        .foto-item.tall { height: 380px; }
+        .foto-item.medium { height: 240px; }
+        .foto-item.short { height: 185px; }
+        .foto-item.wide { height: 260px; }
+        .foto-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .foto-item:hover img { transform: scale(1.05); }
+        .foto-caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 0.8rem 1rem;
+            background: rgba(0,0,0,0.7);
+            color: var(--blanco);
+            font-size: 0.82rem;
+            font-weight: 600;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .foto-item:hover .foto-caption { transform: translateY(0); }
+
+        /* ─── STATS ─── */
+        .stats {
+            padding: 5rem 3rem;
+            background: var(--azul);
+        }
+        .stats-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--blanco);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.55);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        /* ─── CLIENTES ─── */
+        .clientes {
+            padding: 5rem 3rem;
+            background: var(--blanco);
+        }
+        .clientes-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .clientes-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem 3.5rem;
+            margin-top: 3rem;
+        }
+        .cliente-item {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #bbb;
+            transition: color 0.3s;
+        }
+        .cliente-item:hover { color: var(--verde-claro); }
+
+        /* ─── CONTACTO ─── */
+        .contacto {
+            padding: 6rem 3rem;
+            background: var(--gris-claro);
+        }
+        .contacto-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 8px 48px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .contacto-info {
+            background: var(--verde);
+            padding: 3.5rem;
+            color: var(--blanco);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contacto-info h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+        .contacto-info p { font-size: 0.9rem; opacity: 0.8; margin-bottom: 2rem; line-height: 1.6; }
+        .contacto-dato {
+            display: flex; align-items: flex-start; gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+        }
+        .contacto-dato i { margin-top: 2px; opacity: 0.8; font-size: 0.9rem; }
+        .contacto-social { display: flex; gap: 0.75rem; margin-top: 2.5rem; }
+        .social-btn {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        .social-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+        .contacto-form { padding: 3.5rem; }
+        .contacto-form h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            color: var(--gris-oscuro);
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 0.4rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--verde); }
+        .form-group textarea { height: 100px; resize: vertical; }
+        .btn-enviar {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--gris-oscuro);
+            color: var(--blanco);
+            border: none;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-enviar:hover { background: var(--verde); }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--gris-oscuro);
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+        footer strong { color: rgba(255,255,255,0.7); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            nav { padding: 0 1.5rem; }
+            .nav-links { display: none; }
+            .quienes-inner, .mvv-grid, .videos-grid, .servicios-grid,
+            .galeria-grid-2, .galeria-grid-2-inv, .contacto-inner {
+                grid-template-columns: 1fr;
+            }
+            .galeria-grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .stats-inner { grid-template-columns: repeat(2, 1fr); }
+            .quienes-badge { display: none; }
+            .foto-item.tall, .foto-item.medium, .foto-item.wide { height: 220px; }
+            .foto-item.short { height: 160px; }
+            .contacto-info { padding: 2.5rem; }
+            .contacto-form { padding: 2.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .galeria-grid-4 { grid-template-columns: 1fr 1fr; }
+            .stats-inner { grid-template-columns: repeat(2, 1fr); }
+            section { padding-left: 1.2rem; padding-right: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-logo">Grupo <span>Montasa</span> DN S.L.</div>
+    <ul class="nav-links">
+        <li><a href="#quienes">Empresa</a></li>
+        <li><a href="#capacidad">Capacidad</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-badge">Dossier Corporativo · 2026</div>
+    <h1>Grupo<br><em>Montasa</em><br>DN S.L.</h1>
+    <p class="hero-sub">Construcción · Forestal · Medio Ambiente · Infraestructuras</p>
+    <a href="#contacto" class="hero-cta">
+        <i class="fas fa-arrow-right"></i>
+        Solicitar Presupuesto
+    </a>
+</header>
+
+<!-- QUIÉNES SOMOS -->
+<section class="quienes" id="quienes">
+    <div class="quienes-inner">
+        <div class="quienes-text">
+            <div class="section-label">Empresa</div>
+            <h2 class="section-title dark">Quiénes<br>Somos</h2>
+            <span class="title-line"></span>
+            <p>En <strong>Grupo Montasa DN S.L.</strong> somos una empresa multidisciplinar que combina la solidez de la construcción tradicional con el respeto y cuidado del medio ambiente. Nos especializamos en ofrecer soluciones integrales, desde grandes obras y reformas detallistas hasta complejos trabajos forestales.</p>
+            <p>Nuestra capacidad para gestionar proyectos en entornos urbanos y naturales nos distingue. Contamos con maquinaria especializada y un equipo técnico cualificado para garantizar la máxima calidad, seguridad y sostenibilidad en cada intervención.</p>
+        </div>
+        <div class="quienes-img">
+            <img src="WhatsApp Image 2026-04-22 at 17.17.51.jpeg" alt="Trabajos técnicos en altura y tala dirigida">
+            <div class="quienes-badge">
+                <strong>100%</strong>
+                <span>Compromiso</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAPACIDAD OPERATIVA -->
+<section class="capacidad" id="capacidad">
+    <div class="capacidad-inner">
+        <div class="capacidad-header">
+            <div class="section-label">Dominio Técnico</div>
+            <h2 class="section-title light">Capacidad<br>Operativa Integral</h2>
+            <p>Desplegamos soluciones por tierra y aire, utilizando tecnología punta para garantizar la ejecución eficiente en cualquier entorno.</p>
+        </div>
+        <div class="videos-grid">
+            <div class="video-card">
+                <div class="video-card-head">
+                    <div class="video-icon verde"><i class="fas fa-helicopter"></i></div>
+                    <h3>Logística Aérea</h3>
+                </div>
+                <div class="video-wrap">
+                    <video controls playsinline>
+                        <source src="WhatsApp Video 2025-10-16 at 13.47.44.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-card-body">
+                    Transporte de materiales y ejecución de obras en zonas remotas mediante soporte helitransportado.
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-card-head">
+                    <div class="video-icon azul"><i class="fas fa-tractor"></i></div>
+                    <h3>Maquinaria Especializada</h3>
+                </div>
+                <div class="video-wrap">
+                    <video controls playsinline>
+                        <source src="WhatsApp Video 2025-02-26 at 18.45.45.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-card-body">
+                    Equipos de excavación y fresado de última generación para movimientos de tierra en suelos complejos.
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-card-head">
+                    <div class="video-icon verde"><i class="fas fa-hard-hat"></i></div>
+                    <h3>Ejecución en Obra</h3>
+                </div>
+                <div class="video-wrap">
+                    <video controls playsinline>
+                        <source src="WhatsApp Video 2026-04-23 at 14.49.21.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-card-body">
+                    Coordinación de equipos humanos y maquinaria garantizando productividad y cumplimiento de plazos.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MISIÓN VISIÓN VALORES -->
+<section class="mvv">
+    <div class="mvv-inner">
+        <div class="mvv-header">
+            <div class="section-label">Filosofía</div>
+            <h2 class="section-title dark">Misión, Visión<br>y Valores</h2>
+        </div>
+        <div class="mvv-grid">
+            <div class="mvv-card">
+                <div class="mvv-icon verde"><i class="fas fa-tools"></i></div>
+                <h3>Nuestra Misión</h3>
+                <p>Ejecutar proyectos de construcción y servicios ambientales con los más altos estándares de calidad, mejorando el entorno donde vivimos y trabajamos.</p>
+            </div>
+            <div class="mvv-card">
+                <div class="mvv-icon azul"><i class="fas fa-tree"></i></div>
+                <h3>Nuestra Visión</h3>
+                <p>Ser la referencia en el sector por nuestra capacidad de integrar el desarrollo de infraestructuras con la conservación del medio natural.</p>
+            </div>
+            <div class="mvv-card">
+                <div class="mvv-icon verde"><i class="fas fa-shield-alt"></i></div>
+                <h3>Nuestros Valores</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Sostenibilidad Ambiental</li>
+                    <li><i class="fas fa-check"></i> Seguridad Laboral</li>
+                    <li><i class="fas fa-check"></i> Calidad en Acabados</li>
+                    <li><i class="fas fa-check"></i> Compromiso con el Cliente</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+    <div class="servicios-inner">
+        <div class="servicios-header">
+            <div class="section-label">Lo que hacemos</div>
+            <h2 class="section-title dark">Nuestros<br>Servicios</h2>
+            <p>Servicio integral que abarca todas las fases del proyecto, desde la planificación hasta la ejecución final.</p>
+        </div>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <img src="WhatsApp Image 2026-01-14 at 11.29.21 (2).jpeg" alt="Reformas Integrales">
+                <div class="servicio-overlay"></div>
+                <div class="servicio-content">
+                    <i class="fas fa-paint-roller verde-text"></i>
+                    <h4>Reformas Integrales</h4>
+                    <p>Renovación de viviendas, locales y oficinas con acabados de primera calidad.</p>
+                </div>
+            </div>
+            <div class="servicio-card">
+                <img src="WhatsApp Image 2026-01-14 at 11.29.22.jpeg" alt="Construcción">
+                <div class="servicio-overlay"></div>
+                <div class="servicio-content">
+                    <i class="fas fa-building azul-text"></i>
+                    <h4>Construcción</h4>
+                    <p>Obra nueva, movimiento de tierras y gestión completa de edificaciones.</p>
+                </div>
+            </div>
+            <div class="servicio-card">
+                <img src="WhatsApp Image 2025-09-26 at 12.34.42.jpeg" alt="Trabajos Forestales">
+                <div class="servicio-overlay"></div>
+                <div class="servicio-content">
+                    <i class="fas fa-tree verde-text"></i>
+                    <h4>Trabajos Forestales</h4>
+                    <p>Limpieza de montes, desbroces, podas y mantenimiento de zonas verdes.</p>
+                </div>
+            </div>
+            <div class="servicio-card">
+                <img src="WhatsApp Image 2026-01-14 at 11.29.21 (3).jpeg" alt="Urbanismo y Medio Ambiente">
+                <div class="servicio-overlay"></div>
+                <div class="servicio-content">
+                    <i class="fas fa-globe-europe azul-text"></i>
+                    <h4>Urbanismo y Medio Ambiente</h4>
+                    <p>Adecuación de espacios públicos, paisajismo y restauración ambiental.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" id="galeria">
+    <div class="galeria-inner">
+        <div class="galeria-header">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title dark">Proyectos<br>Recientes</h2>
+            <p>Muestra del trabajo ejecutado por nuestros equipos en obra, maquinaria, urbanismo y trabajos forestales.</p>
+        </div>
+
+        <!-- FILA 1: Obra Civil -->
+        <div class="galeria-fila">
+            <div class="galeria-grid-2">
+                <div class="foto-item tall">
+                    <img src="WhatsApp Image 2026-01-14 at 11.29.21 (4).jpeg" alt="Aparcamiento pavimentado">
+                    <div class="foto-caption">Obra Civil y Pavimentación</div>
+                </div>
+                <div class="galeria-grid-sub">
+                    <div class="foto-item short">
+                        <img src="WhatsApp Image 2026-01-14 at 11.29.21.jpeg" alt="Perforadora en muelle">
+                        <div class="foto-caption">Micropilotaje en Muelle Portuario</div>
+                    </div>
+                    <div class="foto-item short">
+                        <img src="WhatsApp Image 2026-01-14 at 11.29.21 (1).jpeg" alt="Excavadora en obra marítima">
+                        <div class="foto-caption">Excavación en Obra Marítima</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILA 2: Verticales y Forestales -->
+        <div class="galeria-fila">
+            <div class="galeria-grid-4">
+                <div class="foto-item medium">
+                    <img src="WhatsApp Image 2026-04-23 at 09.58.08 (2).jpeg" alt="Poda en copa de pino">
+                    <div class="foto-caption">Poda y Tala en Altura</div>
+                </div>
+                <div class="foto-item medium">
+                    <img src="WhatsApp Image 2026-04-22 at 14.53.01 (1).jpeg" alt="Operario en talud">
+                    <div class="foto-caption">Tala Dirigida en Talud</div>
+                </div>
+                <div class="foto-item medium">
+                    <img src="WhatsApp Image 2026-05-21 at 14.23.26.jpeg" alt="Rappel sobre talud">
+                    <div class="foto-caption">Trabajos Verticales en Rappel</div>
+                </div>
+                <div class="foto-item medium">
+                    <img src="WhatsApp Image 2025-09-18 at 12.50.06.jpeg" alt="Desbroce técnico">
+                    <div class="foto-caption">Desbroce Técnico en Pendiente</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILA 3: Ferroviaria y Taludes -->
+        <div class="galeria-fila">
+            <div class="galeria-grid-2-inv">
+                <div class="galeria-grid-sub">
+                    <div class="foto-item short">
+                        <img src="WhatsApp Image 2026-04-17 at 11.13.53.jpeg" alt="Talud en vía férrea">
+                        <div class="foto-caption">Estabilización de Taludes en Vía</div>
+                    </div>
+                    <div class="foto-item short">
+                        <img src="WhatsApp Image 2026-05-04 at 17.33.36.jpeg" alt="Saneo de talud">
+                        <div class="foto-caption">Saneo y Acondicionamiento de Taludes</div>
+                    </div>
+                </div>
+                <div class="foto-item tall">
+                    <img src="WhatsApp Image 2026-05-22 at 12.03.30.jpeg" alt="Infraestructura ferroviaria">
+                    <div class="foto-caption">Infraestructura Ferroviaria</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILA 4: Maquinaria Especial -->
+        <div class="galeria-fila">
+            <div class="galeria-grid-4">
+                <div class="foto-item medium">
+                    <img src="WhatsApp Image 2026-05-05 at 16.00.25.jpeg" alt="Grúa pluma en pared rocosa">
+                    <div class="foto-caption">Grúa Pluma en Pared Rocosa</div>
+                </div>
+                <div class="foto-item medium">
+                    <img src="WhatsApp Image 2026-04-23 at 09.58.08 (1).jpeg" alt="Redes antiderrabes">
+                    <div class="foto-caption">Redes Antiderrabes</div>
+                </div>
+                <div class="foto-item medium">
+                    <img src="WhatsApp Image 2025-04-02 at 16.55.28.jpeg" alt="Perforadora helicoidal">
+                    <div class="foto-caption">Perforación y Cimentaciones</div>
+                </div>
+                <div class="foto-item medium">
+                    <img src="WhatsApp Image 2025-01-15 at 12.51.16.jpeg" alt="Cimentación postes LAT">
+                    <div class="foto-caption">Cimentación de Postes LAT</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILA 5: Logística -->
+        <div class="galeria-fila">
+            <div class="foto-item wide">
+                <img src="WhatsApp Image 2025-01-07 at 11.49.06.jpeg" alt="Parque de maquinaria" style="object-position:center;">
+                <div class="foto-caption">Logística y Parque de Maquinaria — Flota propia para transporte y movilización de equipos</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section class="stats">
+    <div class="stats-inner">
+        <div>
+            <div class="stat-num">150+</div>
+            <div class="stat-label">Proyectos Completados</div>
+        </div>
+        <div>
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Clientes Satisfechos</div>
+        </div>
+        <div>
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Expertos en Equipo</div>
+        </div>
+        <div>
+            <div class="stat-num">2023</div>
+            <div class="stat-label">Fundación</div>
+        </div>
+    </div>
+</section>
+
+<!-- CLIENTES -->
+<section class="clientes">
+    <div class="clientes-inner">
+        <div class="section-label">Con la confianza de</div>
+        <h2 class="section-title dark">Clientes y Colaboradores</h2>
+        <div class="clientes-logos">
+            <span class="cliente-item">Grupo Cobra</span>
+            <span class="cliente-item">Eiffage Energía</span>
+            <span class="cliente-item">AZVI</span>
+            <span class="cliente-item">Tragsa</span>
+            <span class="cliente-item">SOLUTIOMA</span>
+            <span class="cliente-item">Diputación Huelva</span>
+            <span class="cliente-item">Diputación Sevilla</span>
+            <span class="cliente-item">Ayuntamientos de Andalucía</span>
+            <span class="cliente-item">PRODETUR</span>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+    <div class="contacto-inner">
+        <div class="contacto-info">
+            <h3>Hablemos de<br>tu Proyecto</h3>
+            <p>Estamos listos para llevar tu proyecto al siguiente nivel. Contáctanos hoy mismo y te asesoramos sin compromiso.</p>
+            <div class="contacto-dato">
+                <i class="fas fa-phone-alt"></i>
+                <span>+34 676 154 177</span>
+            </div>
+            <div class="contacto-dato">
+                <i class="fas fa-envelope"></i>
+                <span>m.delgado@grupomontasa.com</span>
+            </div>
+            <div class="contacto-dato">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>C/ Ramón y Cajal, 3<br>Santa Olalla del Cala, Huelva</span>
+            </div>
+            <div class="contacto-dato">
+                <i class="fas fa-id-card"></i>
+                <span>CIF: B56440977</span>
+            </div>
+            <div class="contacto-social">
+                <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                <a href="https://grupomontasadn.github.io" target="_blank" class="social-btn"><i class="fas fa-globe"></i></a>
+            </div>
+        </div>
+        <div class="contacto-form">
+            <h3>Solicitar Información</h3>
+            <form onsubmit="event.preventDefault(); alert('Mensaje recibido. Nos pondremos en contacto pronto.');">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" placeholder="Tu nombre y apellidos">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" placeholder="+34 000 000 000">
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea placeholder="Describe tu proyecto o consulta..."></textarea>
+                </div>
+                <button type="submit" class="btn-enviar">
+                    <i class="fas fa-paper-plane" style="margin-right:0.5rem;"></i>
+                    Enviar Mensaje
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 <strong>GRUPO MONTASA DN S.L.</strong> — CIF B56440977 — C/ Ramón y Cajal, 3, Santa Olalla del Cala, Huelva — Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
